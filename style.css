@@ -1,0 +1,163 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #121212;
+  /* ChatGPT-like dark variant */
+  color: white;
+  overflow-y: scroll;
+  /* scroll works */
+}
+
+/* Hide scrollbar but keep scroll working */
+body::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
+}
+
+body {
+  scrollbar-width: none;
+  /* Firefox */
+  -ms-overflow-style: none;
+  /* IE 10+ */
+}
+
+/* Fixed transparent navbar */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: transparent;
+  /* semi-transparent */
+  display: flex;
+  align-items: flex-start;
+  /* align top */
+  justify-content: space-between;
+  padding: 10px 20px;
+  box-sizing: border-box;
+  z-index: 1000;
+  height: 120px;
+  /* taller to fit stacked links */
+}
+
+/* Left links */
+.nav-left {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.nav-left .top-link {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.nav-left .top-link a {
+  color: white;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.nav-left .top-link a:hover {
+  color: #00ffea;
+}
+
+.nav-left .stack-links {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 5px;
+}
+
+.nav-left .stack-links a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.nav-left .stack-links a:hover {
+  color: #00ffea;
+}
+
+/* Logo center */
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Right buttons */
+.nav-right {
+  display: flex;
+  gap: 10px;
+  margin-top: 0;
+  /* align with top link */
+}
+
+.nav-right button {
+  padding: 8px 15px;
+  border: none;
+  border-radius: 4px;
+  background-color: #00ffea;
+  color: #131013;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  font-size: 14px;
+}
+
+.nav-right button:hover {
+  background-color: #00d1b2;
+}
+
+main {
+  padding-top: 140px;
+  /* give space for fixed navbar */
+}
+
+.hero {
+  width: 100%;
+  height: 100vh;
+  /* full viewport height */
+  background-image: url('https://source.unsplash.com/1600x900/?nature,technology');
+  /* example image */
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  /* dark overlay for text visibility */
+}
+
+.hero-content {
+  position: relative;
+  /* above overlay */
+  text-align: center;
+  color: white;
+  max-width: 80%;
+}
+
+.hero-content h1 {
+  font-size: 48px;
+  margin: 0 0 20px 0;
+}
+
+.hero-content p {
+  font-size: 18px;
+}
